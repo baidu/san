@@ -510,7 +510,12 @@ Component.prototype.fire = function (name, event) {
     });
     // #[end]
 
-    each(this.listeners[name], function (listener) {
+    var listeners = this.listeners[name];
+    if (listeners && listeners.length > 1) {
+        listeners = listeners.slice(0);
+    }
+
+    each(listeners, function (listener) {
         try {
             listener.fn.call(me, event);
         }

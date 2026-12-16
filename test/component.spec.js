@@ -2965,6 +2965,27 @@ describe("Component", function () {
         document.body.removeChild(wrap);
     });
 
+    it("removing a listener during fire should not skip the next listener", function () {
+        var MyComponent = san.defineComponent({template: '<div></div>'});
+        var myComponent = new MyComponent();
+        var received = [];
+
+        function once(value) {
+            received.push('once:' + value);
+            this.un('change', once);
+        }
+
+        myComponent.on('change', once);
+        myComponent.on('change', function (value) {
+            received.push('always:' + value);
+        });
+        myComponent.fire('change', 1);
+        myComponent.fire('change', 2);
+
+        expect(received).toEqual(['once:1', 'always:1', 'always:2']);
+        myComponent.dispose();
+    });
+
     it("custom event listen, use scope data", function () {
         var sum = 0;
         var receive = [];
