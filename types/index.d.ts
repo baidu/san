@@ -531,7 +531,7 @@ declare namespace san {
         delimiters?: TemplateParseOptionDelimiters;
         autoFillStyleAndId?: boolean;
         
-        initData?(): Partial<T>;
+        initData?(): T | Partial<T>; // 裸 T 参与推断以保留可选属性，Partial<T> 允许只返回部分数据
         construct?(options?: ComponentNewOptions<T>): void;
         compiled?(): void;
         inited?(): void;
@@ -556,7 +556,7 @@ declare namespace san {
         delimiters?: TemplateParseOptionDelimiters;
         autoFillStyleAndId?: boolean;
         
-        initData?(): Partial<T>;
+        initData?(): T | Partial<T>; // 裸 T 参与推断以保留可选属性，Partial<T> 允许只返回部分数据
     }
 
 
